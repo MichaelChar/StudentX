@@ -1,7 +1,9 @@
 // Resolves the right size variant for a stored listing photo URL.
 //
 // New uploads (post-variant rollout) save three sized files alongside
-// each other:  <stem>__thumb.<ext>, <stem>__card.<ext>, <stem>__full.<ext>.
+// each other:  <stem>__thumb.<ext>, <stem>__card.<ext>, <stem>__full.<ext>,
+// and (uploads since the xl rollout) <stem>__xl.<ext>. Photos uploaded before
+// that have no __xl file — callers asking for 'xl' must fall back to 'full'.
 // The URL stored in `listings.photos` is the CARD variant, since that's
 // the most common display size and keeps any consumer that doesn't
 // know about variants working with a sensible default.
@@ -12,11 +14,11 @@
 // backfill: `variantUrl(legacyUrl, 'thumb')` returns the original URL,
 // and the surface renders the original photo at full size.
 
-const VARIANT_RE = /__(thumb|card|full)\.(webp|jpe?g)$/i;
+const VARIANT_RE = /__(thumb|card|full|xl)\.(webp|jpe?g)$/i;
 
 /**
  * @param {string} url - the URL stored in listings.photos
- * @param {'thumb' | 'card' | 'full'} size
+ * @param {'thumb' | 'card' | 'full' | 'xl'} size
  * @returns {string} - the variant URL, or the original if not a known variant URL
  */
 export function variantUrl(url, size = 'card') {

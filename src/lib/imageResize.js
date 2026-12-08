@@ -1,20 +1,39 @@
 // Browser-side image resizer used by ListingForm before uploading to
-// Supabase Storage. Generates three variants (thumb / card / full) so
+// Supabase Storage. Generates four variants (thumb / card / full / xl) so
 // the public site can pick the right size for the surface — listing
 // cards don't need a 4 MB hero image.
 //
-// Output format is WebP at 0.82 quality, ~70-80% smaller than the
-// JPEGs phones produce while staying visually lossless. Modern
-// browsers (last ~5 years) all encode WebP via canvas; if encoding
-// fails we fall through to JPEG so uploads never silently break.
+//   thumb  400  gallery strip thumbnails
+//   card   800  result cards, mosaic 2x2 tiles (the URL stored in listings.photos)
+//   full  1600  PDP hero — desktop mosaic AND the phone hero, i.e. the LCP image
+//   xl    2400  full-screen lightbox on large / high-DPR screens only
+//
+// `full` stays at 1600 on purpose: it is the phone's LCP image, and a phone
+// (~390 CSS px x 3 DPR = 1170 device px) gains nothing past that. The extra
+// detail lives in `xl`, which only the lightbox asks for, and only when the
+// screen can show it (see ListingLightbox).
+//
+// Output format is WebP. Modern browsers (last ~5 years) all encode WebP
+// via canvas; if encoding fails we fall through to JPEG so uploads never
+// silently break.
 
 const VARIANT_LONGEST_EDGE = {
   thumb: 400,
   card: 800,
   full: 1600,
+  xl: 2400,
 };
 
-const QUALITY = 0.82;
+// Higher quality on the variants people actually scrutinise. Most uploads are
+// already-compressed phone JPEGs, so this is a second lossy generation; 0.82
+// visibly smeared fine detail (text, tiles, fabric) at full-screen sizes.
+// Small variants keep 0.82 — the artefacts are invisible at card size.
+const QUALITY = {
+  thumb: 0.82,
+  card: 0.82,
+  full: 0.88,
+  xl: 0.88,
+};
 
 // Extension for each type encode() can return. PNG is listed so that, in the
 // never-expected case of a canvas that encodes neither WebP nor JPEG, the file
@@ -27,7 +46,7 @@ const EXT_FOR_MIME = {
 
 /**
  * @param {File} file - the user-selected image file
- * @returns {Promise<{ thumb: Blob, card: Blob, full: Blob, ext: 'webp' | 'jpg' | 'png', mime: string }>}
+ * @returns {Promise<{ thumb: Blob, card: Blob, full: Blob, xl: Blob, ext: 'webp' | 'jpg' | 'png', mime: string }>}
  */
 export async function resizeToVariants(file) {
   const bitmap = await createImageBitmap(file);
@@ -35,17 +54,18 @@ export async function resizeToVariants(file) {
     // Probe encoding once on the first variant; reuse the chosen format
     // for the others so a single source can't end up with mixed
     // extensions (which would defeat the suffix-swap variant URL scheme).
-    const probe = await encode(bitmap, sizeFor(bitmap, VARIANT_LONGEST_EDGE.card));
+    const probe = await encode(bitmap, sizeFor(bitmap, VARIANT_LONGEST_EDGE.card), QUALITY.card);
     // `mime` is what the browser ACTUALLY produced; callers upload with it as
     // the Content-Type, so the stored type can never disagree with the bytes.
     const mime = probe.type;
     const ext = EXT_FOR_MIME[mime] || 'jpg';
     const card = probe;
-    const [thumb, full] = await Promise.all([
-      encode(bitmap, sizeFor(bitmap, VARIANT_LONGEST_EDGE.thumb), mime),
-      encode(bitmap, sizeFor(bitmap, VARIANT_LONGEST_EDGE.full), mime),
-    ]);
-    return { thumb, card, full, ext, mime };
+    const [thumb, full, xl] = await Promise.all(
+      ['thumb', 'full', 'xl'].map((size) =>
+        encode(bitmap, sizeFor(bitmap, VARIANT_LONGEST_EDGE[size]), QUALITY[size], mime),
+      ),
+    );
+    return { thumb, card, full, xl, ext, mime };
   } finally {
     bitmap.close?.();
   }
@@ -64,7 +84,7 @@ function sizeFor(bitmap, target) {
   };
 }
 
-async function encode(bitmap, { w, h }, preferredMime) {
+async function encode(bitmap, { w, h }, quality, preferredMime) {
   const canvas =
     typeof OffscreenCanvas !== 'undefined'
       ? new OffscreenCanvas(w, h)
@@ -81,9 +101,9 @@ async function encode(bitmap, { w, h }, preferredMime) {
   // ~750 KB PNG named `.jpg` and served as image/jpeg — listing 0106003's
   // card photos were ~9.7 MB in total. Only the EXACT requested type counts.
   const tryMime = preferredMime || 'image/webp';
-  const blob = await canvasToBlob(canvas, tryMime, QUALITY);
+  const blob = await canvasToBlob(canvas, tryMime, quality);
   if (blob && blob.size > 0 && blob.type === tryMime) return blob;
-  return canvasToBlob(canvas, 'image/jpeg', QUALITY);
+  return canvasToBlob(canvas, 'image/jpeg', quality);
 }
 
 function canvasToBlob(canvas, type, quality) {

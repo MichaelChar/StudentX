@@ -54,7 +54,7 @@ const SIZES = { thumb: 400, card: 800, full: 1600 };
 const QUALITY = 82;
 // Mirrors VARIANT_RE in src/lib/photoVariants.js — case-insensitive,
 // matches both webp and jpe?g extensions.
-const VARIANT_RE = /__(thumb|card|full)\.(webp|jpe?g)$/i;
+const VARIANT_RE = /__(thumb|card|full|xl)\.(webp|jpe?g)$/i;
 
 function parseArgs(argv) {
   const args = { apply: false, listing: null };

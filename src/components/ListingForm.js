@@ -406,6 +406,7 @@ export default function ListingForm({
         await Promise.all([
           uploadVariant('thumb', variants.thumb),
           uploadVariant('full', variants.full),
+          uploadVariant('xl', variants.xl),
         ]);
         const cardPath = await uploadVariant('card', variants.card);
         const { data } = supabase.storage
@@ -482,9 +483,10 @@ export default function ListingForm({
       const idx = url.indexOf(marker);
       if (idx === -1) return;
       const path = url.slice(idx + marker.length);
-      const variantMatch = path.match(/^(.*)__(thumb|card|full)\.(webp|jpe?g)$/i);
+      const variantMatch = path.match(/^(.*)__(thumb|card|full|xl)\.(webp|jpe?g)$/i);
+      // 'xl' is absent on pre-xl uploads; storage.remove ignores missing paths.
       const paths = variantMatch
-        ? ['thumb', 'card', 'full'].map(
+        ? ['thumb', 'card', 'full', 'xl'].map(
             (s) => `${variantMatch[1]}__${s}.${variantMatch[3]}`,
           )
         : [path];
