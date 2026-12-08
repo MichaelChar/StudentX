@@ -36,7 +36,17 @@ DATA = REPO / 'src' / 'lib' / 'showcase' / 'properties.generated.json'
 
 # The three live flats stand in for properties 101-103 (founder's naming, 2026-11-22).
 NUM = {'0106001': '101', '0106002': '102', '0106003': '103'}
-COUNT = {'101': 23, '102': 12, '103': 13}
+# 102-13/14 and 103-14/15 exist only in originals/ (new angles shot 2026-12-08).
+COUNT = {'101': 23, '102': 14, '103': 15}
+# Explicit gallery order, cover first — the founder's call 2026-12-08. It
+# REPLACES the board's cover + hidden for that property (a photo not listed is
+# not shown), because the board can only say "cover, then numeric order" and
+# the new angles needed to sit beside their rooms. Properties not listed here
+# still follow the board.
+ORDER = {
+    '102': [8, 1, 13, 2, 14, 10, 7, 3, 4, 5, 6, 9],
+    '103': [1, 2, 5, 14, 15, 8, 6],
+}
 # 101's photo 7 is the new toilet, in place of the live listing's old one (demo + board only).
 SWAP = {('101', 7): DEMO / 'new' / '0106001_07_new.webp'}
 FULL, THUMB = 1600, 480
@@ -94,6 +104,10 @@ def main():
         if cover not in shown:   # a hidden or missing cover falls back to the first photo shown
             cover = shown[0]
         order = [cover] + [n for n in shown if n != cover]   # the cover opens the gallery
+        if num in ORDER:
+            order = ORDER[num]
+            assert len(set(order)) == len(order) and all(1 <= n <= COUNT[num] for n in order), (num, order)
+            cover = order[0]
         photos = []
         for n in order:
             im = Image.open(source(num, n))
