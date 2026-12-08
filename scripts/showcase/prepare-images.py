@@ -44,6 +44,7 @@ COUNT = {'101': 23, '102': 14, '103': 15}
 # the new angles needed to sit beside their rooms. Properties not listed here
 # still follow the board.
 ORDER = {
+    '101': [1, 3, 4, 5, 6, 10, 11, 12, 18, 19, 21, 22, 23],   # exactly the v2 originals
     '102': [8, 1, 13, 2, 14, 10, 7, 3, 4, 5, 6, 9],
     '103': [1, 2, 5, 14, 15, 8, 6],
 }
