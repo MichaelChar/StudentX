@@ -13,19 +13,25 @@
       "photos": [
         {
           "src": "/showcase/p/101/01.webp",
-          "w": 960,
-          "h": 1280,
+          "w": 1200,
+          "h": 1600,
           "thumb": "/showcase/p/101/01-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/101/01-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/101/03.webp",
-          "w": 960,
-          "h": 1280,
+          "w": 1200,
+          "h": 1600,
           "thumb": "/showcase/p/101/03-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/101/03-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/101/04.webp",
@@ -33,7 +39,10 @@
           "h": 1600,
           "thumb": "/showcase/p/101/04-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/101/04-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/101/06.webp",
@@ -41,7 +50,10 @@
           "h": 1600,
           "thumb": "/showcase/p/101/06-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/101/06-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/101/07.webp",
@@ -57,7 +69,10 @@
           "h": 1600,
           "thumb": "/showcase/p/101/10-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/101/10-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/101/14.webp",
@@ -89,7 +104,10 @@
           "h": 1600,
           "thumb": "/showcase/p/101/18-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/101/18-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/101/19.webp",
@@ -97,7 +115,10 @@
           "h": 1200,
           "thumb": "/showcase/p/101/19-t.webp",
           "tw": 480,
-          "th": 360
+          "th": 360,
+          "large": "/showcase/p/101/19-l.webp",
+          "lw": 2400,
+          "lh": 1800
         },
         {
           "src": "/showcase/p/101/21.webp",
@@ -105,7 +126,10 @@
           "h": 1200,
           "thumb": "/showcase/p/101/21-t.webp",
           "tw": 480,
-          "th": 360
+          "th": 360,
+          "large": "/showcase/p/101/21-l.webp",
+          "lw": 2400,
+          "lh": 1800
         },
         {
           "src": "/showcase/p/101/22.webp",
@@ -113,7 +137,10 @@
           "h": 1600,
           "thumb": "/showcase/p/101/22-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/101/22-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/101/23.webp",
@@ -121,7 +148,10 @@
           "h": 1200,
           "thumb": "/showcase/p/101/23-t.webp",
           "tw": 480,
-          "th": 360
+          "th": 360,
+          "large": "/showcase/p/101/23-l.webp",
+          "lw": 2400,
+          "lh": 1800
         }
       ]
     },
@@ -137,27 +167,36 @@
       "photos": [
         {
           "src": "/showcase/p/102/08.webp",
-          "w": 960,
-          "h": 1280,
+          "w": 1200,
+          "h": 1600,
           "thumb": "/showcase/p/102/08-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/102/08-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/102/01.webp",
-          "w": 960,
-          "h": 1280,
+          "w": 1200,
+          "h": 1600,
           "thumb": "/showcase/p/102/01-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/102/01-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/102/02.webp",
-          "w": 960,
-          "h": 1280,
+          "w": 1200,
+          "h": 1600,
           "thumb": "/showcase/p/102/02-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/102/02-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/102/03.webp",
@@ -181,7 +220,10 @@
           "h": 1600,
           "thumb": "/showcase/p/102/05-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/102/05-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/102/06.webp",
@@ -189,15 +231,21 @@
           "h": 1600,
           "thumb": "/showcase/p/102/06-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/102/06-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/102/07.webp",
-          "w": 960,
-          "h": 1280,
+          "w": 1200,
+          "h": 1600,
           "thumb": "/showcase/p/102/07-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/102/07-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/102/09.webp",
@@ -209,11 +257,14 @@
         },
         {
           "src": "/showcase/p/102/10.webp",
-          "w": 960,
-          "h": 1280,
+          "w": 1200,
+          "h": 1600,
           "thumb": "/showcase/p/102/10-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/102/10-l.webp",
+          "lw": 2400,
+          "lh": 3200
         }
       ]
     },
@@ -233,7 +284,10 @@
           "h": 1600,
           "thumb": "/showcase/p/103/01-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/103/01-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/103/02.webp",
@@ -241,7 +295,10 @@
           "h": 1600,
           "thumb": "/showcase/p/103/02-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/103/02-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/103/04.webp",
@@ -257,7 +314,10 @@
           "h": 1600,
           "thumb": "/showcase/p/103/05-t.webp",
           "tw": 360,
-          "th": 480
+          "th": 480,
+          "large": "/showcase/p/103/05-l.webp",
+          "lw": 2400,
+          "lh": 3200
         },
         {
           "src": "/showcase/p/103/06.webp",
@@ -273,7 +333,10 @@
           "h": 1200,
           "thumb": "/showcase/p/103/08-t.webp",
           "tw": 480,
-          "th": 360
+          "th": 360,
+          "large": "/showcase/p/103/08-l.webp",
+          "lw": 2400,
+          "lh": 1800
         }
       ]
     }
@@ -296,8 +359,8 @@
     },
     "mg2": {
       "src": "/showcase/mg2.webp",
-      "w": 1600,
-      "h": 1200
+      "w": 1920,
+      "h": 1440
     },
     "founder": {
       "src": "/showcase/michael.webp",

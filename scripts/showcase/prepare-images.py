@@ -11,7 +11,8 @@ would crawl it), so this script is the one bridge: it reads them and writes
     public/showcase/kitchen-before.webp          the homepage before/after pair,
     public/showcase/kitchen-after.webp           pre-aligned by kitchen/make_pair.py
     public/showcase/michael.webp                 the press-kit founder photo
-    public/showcase/p/<num>/<nn>.webp            each property photo shown (1600 px)
+    public/showcase/p/<num>/<nn>.webp            each property photo shown (1600 px long edge)
+    public/showcase/p/<num>/<nn>-l.webp          its large copy (2400 px WIDE), srcset for big screens
     public/showcase/p/<num>/<nn>-t.webp          and its thumbnail (480 px)
     src/lib/showcase/properties.generated.json   facts + gallery order + image sizes
 
@@ -26,7 +27,7 @@ import os
 import pathlib
 import sys
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 DEMO = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/StudentX-showcase-demo'))
@@ -39,12 +40,26 @@ COUNT = {'101': 23, '102': 12, '103': 13}
 # 101's photo 7 is the new toilet, in place of the live listing's old one (demo + board only).
 SWAP = {('101', 7): DEMO / 'new' / '0106001_07_new.webp'}
 FULL, THUMB = 1600, 480
+# The property hero is a full-width 16:9 box with object-fit: cover, so a
+# PORTRAIT photo is scaled to the viewport's WIDTH: on a 1440 px retina screen
+# that is 2880 device px, and the 1600-long-edge file (1200 px wide) was being
+# blown up 2.4x. The large copy is sized by width for that reason; phones keep
+# the 1600 file via srcset (PropertyGallery).
+LARGE_WIDTH = 2400
+# Camera originals: <num>-<nn>.jpeg, the founder's re-exported phone photos
+# (2026-12-08). They replace the copies in all/, which were downloaded from the
+# live site's already-compressed variants — a third lossy generation by here.
+ORIGINALS = DEMO / 'originals'
 
 
-def save(im, path, long_edge=None, quality=82):
-    im = im.convert('RGB')
+def save(im, path, long_edge=None, quality=88, width=None):
+    # exif_transpose: phone JPEGs store portrait shots sideways plus an
+    # Orientation tag, which WebP output would otherwise drop.
+    im = ImageOps.exif_transpose(im).convert('RGB')
     if long_edge:
         im.thumbnail((long_edge, long_edge), Image.LANCZOS)
+    if width and im.width > width:   # never upscale
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path, 'WEBP', quality=quality, method=6)
     return im.size
@@ -53,6 +68,9 @@ def save(im, path, long_edge=None, quality=82):
 def source(num, n):
     if (num, n) in SWAP:
         return SWAP[(num, n)]
+    original = ORIGINALS / f'{num}-{n:02d}.jpeg'
+    if original.exists():
+        return original
     lid = {v: k for k, v in NUM.items()}[num]
     hits = glob.glob(str(DEMO / 'all' / f'{lid}_{n:02d}.*'))
     assert len(hits) == 1, (num, n, hits)
@@ -80,9 +98,18 @@ def main():
         for n in order:
             im = Image.open(source(num, n))
             w, h = save(im, OUT / 'p' / num / f'{n:02d}.webp', FULL)
-            tw, th = save(im, OUT / 'p' / num / f'{n:02d}-t.webp', THUMB, 74)
-            photos.append({'src': f'/showcase/p/{num}/{n:02d}.webp', 'w': w, 'h': h,
-                           'thumb': f'/showcase/p/{num}/{n:02d}-t.webp', 'tw': tw, 'th': th})
+            tw, th = save(im, OUT / 'p' / num / f'{n:02d}-t.webp', THUMB, 80)
+            entry = {'src': f'/showcase/p/{num}/{n:02d}.webp', 'w': w, 'h': h,
+                     'thumb': f'/showcase/p/{num}/{n:02d}-t.webp', 'tw': tw, 'th': th}
+            # A large copy only when the source is wider than the 1600 file —
+            # otherwise it would be the same pixels twice, fetched twice.
+            large = OUT / 'p' / num / f'{n:02d}-l.webp'
+            if ImageOps.exif_transpose(im).width > w:
+                lw_, lh = save(im, large, None, 86, width=LARGE_WIDTH)
+                entry.update({'large': f'/showcase/p/{num}/{n:02d}-l.webp', 'lw': lw_, 'lh': lh})
+            elif large.exists():
+                large.unlink()
+            photos.append(entry)
         props.append({
             'num': num, 'listingId': lid, 'show': b.get('show') is not False,
             'neighbourhood': b['neighbourhood'], 'size': b['size'], 'floor': b['floor'],
