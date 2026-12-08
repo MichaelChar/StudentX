@@ -42,6 +42,11 @@ export default function PropertyGallery({ num, photos, children }) {
   const closeViewer = () => dialogRef.current?.close();
 
   const photo = photos[i];
+  // The 1600 px file for phones; the 2400 px-wide copy where the hero's
+  // full-width object-fit: cover box would otherwise upscale it (desktop,
+  // retina). Widths are each file's real pixel width, so the browser picks
+  // from facts — see scripts/showcase/prepare-images.py.
+  const srcSet = photo.large ? `${photo.src} ${photo.w}w, ${photo.large} ${photo.lw}w` : undefined;
   const count = t('count', { n: i + 1, total: n });
 
   /* eslint-disable @next/next/no-img-element -- images.unoptimized: the sizes in public/showcase are the sizes served */
@@ -51,6 +56,8 @@ export default function PropertyGallery({ num, photos, children }) {
         <img
           className="pp-hero-img"
           src={photo.src}
+          srcSet={srcSet}
+          sizes="100vw"
           width={photo.w}
           height={photo.h}
           alt={t('photoAlt', { num })}
@@ -86,7 +93,7 @@ export default function PropertyGallery({ num, photos, children }) {
           else if (e.key === 'ArrowRight') go(i + 1);
         }}
       >
-        {viewerOpen && <img src={photo.src} width={photo.w} height={photo.h} alt="" onClick={closeViewer} />}
+        {viewerOpen && <img src={photo.src} srcSet={srcSet} sizes="100vw" width={photo.w} height={photo.h} alt="" onClick={closeViewer} />}
         <button className="zb zl" type="button" aria-label={t('prevPhoto')} onClick={() => go(i - 1)}>
           <CaretLeft />
         </button>
