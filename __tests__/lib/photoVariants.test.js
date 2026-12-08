@@ -14,6 +14,14 @@ describe('variantUrl', () => {
     expect(variantUrl(url, 'full')).toBe(`${SUPABASE_BASE}/abc/123-rand__full.webp`);
   });
 
+  it('swaps __card → __xl, and recognises an __xl URL as a variant', () => {
+    const url = `${SUPABASE_BASE}/abc/123-rand__card.webp`;
+    expect(variantUrl(url, 'xl')).toBe(`${SUPABASE_BASE}/abc/123-rand__xl.webp`);
+    expect(variantUrl(`${SUPABASE_BASE}/abc/123-rand__xl.jpg`, 'card')).toBe(
+      `${SUPABASE_BASE}/abc/123-rand__card.jpg`,
+    );
+  });
+
   it('returns the same URL when requesting the size already encoded', () => {
     const url = `${SUPABASE_BASE}/abc/123-rand__card.webp`;
     expect(variantUrl(url, 'card')).toBe(url);

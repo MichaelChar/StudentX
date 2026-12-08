@@ -27,7 +27,7 @@
  * Safety:
  *   - Dry-run is the default. --apply is required for any side effect.
  *   - Targets only files whose name does NOT match the variant suffix
- *     pattern __(thumb|card|full).(webp|jpe?g). Anything that looks like
+ *     pattern __(thumb|card|full|xl).(webp|jpe?g). Anything that looks like
  *     a live variant is left alone.
  *   - Before deleting, cross-references every candidate path against
  *     listings.photos[] in Postgres. If ANY listing still references a
@@ -41,7 +41,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const BUCKET = 'listing-photos';
 // Mirrors VARIANT_RE in src/lib/photoVariants.js and the backfill script.
-const VARIANT_RE = /__(thumb|card|full)\.(webp|jpe?g)$/i;
+const VARIANT_RE = /__(thumb|card|full|xl)\.(webp|jpe?g)$/i;
 // Storage list pagination — Supabase's default cap per page is 100.
 const PAGE_LIMIT = 100;
 // supabase.storage.remove() can take many paths but keep batches modest

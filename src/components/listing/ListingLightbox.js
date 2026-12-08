@@ -25,6 +25,17 @@ import useOverlayHistory from '@/components/ui/overlay/history';
 */
 
 const SPRING = { type: 'spring', mass: 3, stiffness: 400, damping: 50 };
+
+// Screens wider than this many DEVICE pixels get the 2400px `xl` variant;
+// narrower ones (every phone in portrait: ~390 CSS px x 3 = 1170) get `full`
+// (1600px), which already covers them. See src/lib/imageResize.js.
+const XL_MIN_DEVICE_WIDTH = 1700;
+
+function lightboxVariant() {
+  if (typeof window === 'undefined') return 'full';
+  const deviceWidth = window.innerWidth * (window.devicePixelRatio || 1);
+  return deviceWidth > XL_MIN_DEVICE_WIDTH ? 'xl' : 'full';
+}
 const DRAG_BUFFER = 50;
 const MAX_ZOOM = 4;
 const TAP_ZOOM = 2.5;
@@ -38,6 +49,9 @@ export default function ListingLightbox({ photos, title, startIndex = 0, onClose
   const t = useTranslations('propylaea.gallery');
   const [index, setIndex] = useState(startIndex);
   const [scale, setScale] = useState(1);
+  // Read once on open — the lightbox only mounts after a click, never on the
+  // server, so there is no hydration mismatch to guard against.
+  const [variant] = useState(lightboxVariant);
 
   const dragX = useMotionValue(0);
   const dialogRef = useRef(null);
@@ -165,7 +179,8 @@ export default function ListingLightbox({ photos, title, startIndex = 0, onClose
               >
                 {inWindow ? (
                   <ZoomableImage
-                    src={variantUrl(src, 'full')}
+                    src={variantUrl(src, variant)}
+                    fallbackSrc={variantUrl(src, 'full')}
                     alt={t('photoAlt', { title, number: i + 1 })}
                     active={i === index}
                     scale={i === index ? scale : 1}
@@ -202,8 +217,13 @@ export default function ListingLightbox({ photos, title, startIndex = 0, onClose
   );
 }
 
-function ZoomableImage({ src, alt, active, scale, setScale, t }) {
+function ZoomableImage({ src, fallbackSrc, alt, active, scale, setScale, t }) {
   const pinch = useRef({ startDist: 0, startScale: 1 });
+  // Photos uploaded before the xl variant existed have no __xl file; on a 404
+  // drop to `full` (always present). The slide is keyed by photo URL, so this
+  // state never leaks to another photo.
+  const [failed, setFailed] = useState(false);
+  const shownSrc = failed && fallbackSrc ? fallbackSrc : src;
 
   const zoomed = scale > 1;
 
@@ -253,10 +273,13 @@ function ZoomableImage({ src, alt, active, scale, setScale, t }) {
         className={`relative w-full h-full ${zoomed ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`}
       >
         <Image
-          src={src}
+          src={shownSrc}
           alt={alt}
           fill
           sizes="100vw"
+          onError={() => {
+            if (!failed && fallbackSrc && fallbackSrc !== src) setFailed(true);
+          }}
           draggable={false}
           className="object-contain select-none pointer-events-none"
         />

@@ -18,8 +18,8 @@ class FakeOffscreenCanvas {
   getContext() {
     return { drawImage: () => {} };
   }
-  async convertToBlob({ type }) {
-    requested.push({ type, width: this.width, height: this.height });
+  async convertToBlob({ type, quality }) {
+    requested.push({ type, quality, width: this.width, height: this.height });
     const produced = encodable.includes(type) ? type : 'image/png';
     return new Blob([new Uint8Array(16)], { type: produced });
   }
@@ -47,7 +47,7 @@ describe('resizeToVariants', () => {
     const v = await run();
     expect(v.ext).toBe('webp');
     expect(v.mime).toBe('image/webp');
-    for (const k of ['thumb', 'card', 'full']) expect(v[k].type).toBe('image/webp');
+    for (const k of ['thumb', 'card', 'full', 'xl']) expect(v[k].type).toBe('image/webp');
   });
 
   it('falls back to REAL JPEG when WebP comes back as PNG (the 0106003 bug)', async () => {
@@ -55,7 +55,7 @@ describe('resizeToVariants', () => {
     const v = await run();
     expect(v.ext).toBe('jpg');
     expect(v.mime).toBe('image/jpeg');
-    for (const k of ['thumb', 'card', 'full']) expect(v[k].type).toBe('image/jpeg');
+    for (const k of ['thumb', 'card', 'full', 'xl']) expect(v[k].type).toBe('image/jpeg');
   });
 
   it('never labels a PNG as .jpg, even if JPEG were unavailable too', async () => {
@@ -65,17 +65,27 @@ describe('resizeToVariants', () => {
     expect(v.ext).toBe('png');
   });
 
-  it('downscales the longest edge to 400 / 800 / 1600 and never upscales', async () => {
+  it('downscales the longest edge to 400 / 800 / 1600 / 2400 and never upscales', async () => {
     encodable = ['image/webp'];
     await run(3000, 4000);
     const sizes = requested.map((r) => Math.max(r.width, r.height));
-    expect(new Set(sizes)).toEqual(new Set([400, 800, 1600]));
+    expect(new Set(sizes)).toEqual(new Set([400, 800, 1600, 2400]));
 
-    // 640×480 source: the 800 and 1600 variants keep it (no upscale); only the
-    // 400 thumb shrinks, keeping the aspect ratio.
+    // 640×480 source: the 800 / 1600 / 2400 variants keep it (no upscale);
+    // only the 400 thumb shrinks, keeping the aspect ratio.
     requested = [];
     await run(640, 480);
     const dims = requested.map((r) => `${r.width}x${r.height}`).sort();
-    expect(dims).toEqual(['400x300', '640x480', '640x480']);
+    expect(dims).toEqual(['400x300', '640x480', '640x480', '640x480']);
+  });
+
+  it('encodes the large variants at higher quality than the small ones', async () => {
+    encodable = ['image/webp'];
+    await run(3000, 4000);
+    const q = Object.fromEntries(requested.map((r) => [Math.max(r.width, r.height), r.quality]));
+    expect(q[400]).toBe(0.82);
+    expect(q[800]).toBe(0.82);
+    expect(q[1600]).toBe(0.88);
+    expect(q[2400]).toBe(0.88);
   });
 });
