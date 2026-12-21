@@ -2267,7 +2267,7 @@
       "title": "Featured properties",
       "size": "Size: {size} m²",
       "layout": "Layout: {layout}",
-      "location": "Location: {neighbourhood}, Thessaloniki"
+      "location": "Location: {neighbourhood}, {city}"
     },
     "property": {
       "stripLabel": "Property {num}",
@@ -2287,7 +2287,7 @@
       "specLayout": "Layout",
       "specUniversity": "To Aristotle University",
       "specVenture": "Venture",
-      "location": "{neighbourhood}, Thessaloniki",
+      "location": "{neighbourhood}, {city}",
       "size": "{size} m²",
       "distance": "{metres} m",
       "stories": {

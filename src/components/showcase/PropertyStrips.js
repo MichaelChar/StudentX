@@ -21,7 +21,9 @@ export default function PropertyStrips({ properties, labelFor, playLoader = fals
           className={`strip tone${(i % 5) + 1}${i === 0 ? ' open' : ''}`}
           href={`/featured-properties/${p.num}`}
           aria-label={labelFor[p.num]}
-          onClick={playLoader ? markLoaderNext : undefined}
+          // An off-map property's page plays no loader (isOnMap in properties.js),
+          // so its strip sets no flag: one left unread would fire on a later page.
+          onClick={playLoader && p.city === 'Thessaloniki' ? markLoaderNext : undefined}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- images.unoptimized; a plain cover crop */}
           <img src={p.photos[0].src} width={p.photos[0].w} height={p.photos[0].h} alt="" loading="lazy" decoding="async" />

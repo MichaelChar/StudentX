@@ -48,6 +48,16 @@ ORDER = {
     '102': [8, 1, 13, 2, 14, 10, 7, 3, 4, 5, 6, 9],
     '103': [1, 2, 5, 14, 15, 8, 6],
 }
+# Properties that are not on the property board: the Athens pair (founder,
+# 2026-12-21). Their facts live here, and their photos are camera originals in
+# <demo>/athens/<num>-<nn>.jpeg, shown in ORDER (cover first). Athens is off the
+# Map page's Thessaloniki sketch, and the Aristotle University distance doesn't
+# apply, so `auth` is None and the property page drops that row.
+EXTRA = {
+    # '104': {'neighbourhood': '…', 'size': 0, 'floor': '…', 'layout': '…'},
+}
+EXTRA_CITY = 'Athens'
+ATHENS = DEMO / 'athens'
 # 101's photo 7 is the new toilet, in place of the live listing's old one (demo + board only).
 SWAP = {('101', 7): DEMO / 'new' / '0106001_07_new.webp'}
 FULL, THUMB = 1600, 480
@@ -77,6 +87,8 @@ def save(im, path, long_edge=None, quality=88, width=None):
 
 
 def source(num, n):
+    if num in EXTRA:
+        return ATHENS / f'{num}-{n:02d}.jpeg'
     if (num, n) in SWAP:
         return SWAP[(num, n)]
     original = ORIGINALS / f'{num}-{n:02d}.jpeg'
@@ -86,6 +98,26 @@ def source(num, n):
     hits = glob.glob(str(DEMO / 'all' / f'{lid}_{n:02d}.*'))
     assert len(hits) == 1, (num, n, hits)
     return pathlib.Path(hits[0])
+
+
+def build_photos(num, order):
+    photos = []
+    for n in order:
+        im = Image.open(source(num, n))
+        w, h = save(im, OUT / 'p' / num / f'{n:02d}.webp', FULL)
+        tw, th = save(im, OUT / 'p' / num / f'{n:02d}-t.webp', THUMB, 80)
+        entry = {'src': f'/showcase/p/{num}/{n:02d}.webp', 'w': w, 'h': h,
+                 'thumb': f'/showcase/p/{num}/{n:02d}-t.webp', 'tw': tw, 'th': th}
+        # A large copy only when the source is wider than the 1600 file —
+        # otherwise it would be the same pixels twice, fetched twice.
+        large = OUT / 'p' / num / f'{n:02d}-l.webp'
+        if ImageOps.exif_transpose(im).width > w:
+            lw_, lh = save(im, large, None, 86, width=LARGE_WIDTH)
+            entry.update({'large': f'/showcase/p/{num}/{n:02d}-l.webp', 'lw': lw_, 'lh': lh})
+        elif large.exists():
+            large.unlink()
+        photos.append(entry)
+    return photos
 
 
 def main():
@@ -109,28 +141,21 @@ def main():
             order = ORDER[num]
             assert len(set(order)) == len(order) and all(1 <= n <= COUNT[num] for n in order), (num, order)
             cover = order[0]
-        photos = []
-        for n in order:
-            im = Image.open(source(num, n))
-            w, h = save(im, OUT / 'p' / num / f'{n:02d}.webp', FULL)
-            tw, th = save(im, OUT / 'p' / num / f'{n:02d}-t.webp', THUMB, 80)
-            entry = {'src': f'/showcase/p/{num}/{n:02d}.webp', 'w': w, 'h': h,
-                     'thumb': f'/showcase/p/{num}/{n:02d}-t.webp', 'tw': tw, 'th': th}
-            # A large copy only when the source is wider than the 1600 file —
-            # otherwise it would be the same pixels twice, fetched twice.
-            large = OUT / 'p' / num / f'{n:02d}-l.webp'
-            if ImageOps.exif_transpose(im).width > w:
-                lw_, lh = save(im, large, None, 86, width=LARGE_WIDTH)
-                entry.update({'large': f'/showcase/p/{num}/{n:02d}-l.webp', 'lw': lw_, 'lh': lh})
-            elif large.exists():
-                large.unlink()
-            photos.append(entry)
+        photos = build_photos(num, order)
         props.append({
-            'num': num, 'listingId': lid, 'show': b.get('show') is not False,
+            'num': num, 'listingId': lid, 'show': b.get('show') is not False, 'city': 'Thessaloniki',
             'neighbourhood': b['neighbourhood'], 'size': b['size'], 'floor': b['floor'],
             'layout': b['layout'], 'auth': b['auth'], 'photos': photos,
         })
         print(num, 'shows', len(photos), 'photos, cover', f'{cover:02d}')
+
+    for num in sorted(EXTRA):
+        order = ORDER[num]
+        assert len(set(order)) == len(order), (num, order)
+        photos = build_photos(num, order)
+        props.append({'num': num, 'listingId': None, 'show': True, 'city': EXTRA_CITY,
+                      **EXTRA[num], 'auth': None, 'photos': photos})
+        print(num, '(' + EXTRA_CITY + ') shows', len(photos), 'photos, cover', f'{order[0]:02d}')
 
     # The MG² photo is 103-08, 103's bathroom, in all three places (his pick, demo v14).
     mg = Image.open(source('103', 8))
