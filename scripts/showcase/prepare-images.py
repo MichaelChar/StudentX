@@ -47,14 +47,20 @@ ORDER = {
     '101': [1, 3, 4, 5, 6, 10, 11, 12, 18, 19, 21, 22, 23],   # exactly the v2 originals
     '102': [8, 1, 13, 2, 14, 10, 7, 3, 4, 5, 6, 9],
     '103': [1, 2, 5, 14, 15, 8, 6],
+    # Terrace first (the story is about it). Left out: 08's tripod, the
+    # near-duplicates, appliance close-ups.
+    '105': [6, 5, 1, 2, 9, 14, 24, 23, 11, 12, 20, 19, 28, 29],
 }
 # Properties that are not on the property board: the Athens pair (founder,
-# 2026-12-21). Their facts live here, and their photos are camera originals in
-# <demo>/athens/<num>-<nn>.jpeg, shown in ORDER (cover first). Athens is off the
+# 2026-12-21). Their facts live here, and their photos are in
+# <demo>/athens/<num>-<nn>.<ext>, shown in ORDER (cover first). Athens is off the
 # Map page's Thessaloniki sketch, and the Aristotle University distance doesn't
 # apply, so `auth` is None and the property page drops that row.
 EXTRA = {
-    # '104': {'neighbourhood': '…', 'size': 0, 'floor': '…', 'layout': '…'},
+    # 105's photos are the photographer's 1600 px deliverable (IMG_0351-0381 ->
+    # 105-01..31), already JPEG-compressed: no source is wider than the 1600
+    # file, so none gets a large copy.
+    '105': {'neighbourhood': 'Nea Smyrni', 'size': 55, 'floor': 'Ground', 'layout': '1 bedroom, large terrace'},
 }
 EXTRA_CITY = 'Athens'
 ATHENS = DEMO / 'athens'
@@ -88,7 +94,9 @@ def save(im, path, long_edge=None, quality=88, width=None):
 
 def source(num, n):
     if num in EXTRA:
-        return ATHENS / f'{num}-{n:02d}.jpeg'
+        hits = glob.glob(str(ATHENS / f'{num}-{n:02d}.*'))
+        assert len(hits) == 1, (num, n, hits)
+        return pathlib.Path(hits[0])
     if (num, n) in SWAP:
         return SWAP[(num, n)]
     original = ORIGINALS / f'{num}-{n:02d}.jpeg'

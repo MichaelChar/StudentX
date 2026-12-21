@@ -379,6 +379,131 @@
           "th": 360
         }
       ]
+    },
+    {
+      "num": "105",
+      "listingId": null,
+      "show": true,
+      "city": "Athens",
+      "neighbourhood": "Nea Smyrni",
+      "size": 55,
+      "floor": "Ground",
+      "layout": "1 bedroom, large terrace",
+      "auth": null,
+      "photos": [
+        {
+          "src": "/showcase/p/105/06.webp",
+          "w": 1599,
+          "h": 1066,
+          "thumb": "/showcase/p/105/06-t.webp",
+          "tw": 480,
+          "th": 320
+        },
+        {
+          "src": "/showcase/p/105/05.webp",
+          "w": 1600,
+          "h": 1066,
+          "thumb": "/showcase/p/105/05-t.webp",
+          "tw": 480,
+          "th": 320
+        },
+        {
+          "src": "/showcase/p/105/01.webp",
+          "w": 1600,
+          "h": 1066,
+          "thumb": "/showcase/p/105/01-t.webp",
+          "tw": 480,
+          "th": 320
+        },
+        {
+          "src": "/showcase/p/105/02.webp",
+          "w": 1066,
+          "h": 1600,
+          "thumb": "/showcase/p/105/02-t.webp",
+          "tw": 320,
+          "th": 480
+        },
+        {
+          "src": "/showcase/p/105/09.webp",
+          "w": 1600,
+          "h": 1066,
+          "thumb": "/showcase/p/105/09-t.webp",
+          "tw": 480,
+          "th": 320
+        },
+        {
+          "src": "/showcase/p/105/14.webp",
+          "w": 1600,
+          "h": 1066,
+          "thumb": "/showcase/p/105/14-t.webp",
+          "tw": 480,
+          "th": 320
+        },
+        {
+          "src": "/showcase/p/105/24.webp",
+          "w": 1066,
+          "h": 1600,
+          "thumb": "/showcase/p/105/24-t.webp",
+          "tw": 320,
+          "th": 480
+        },
+        {
+          "src": "/showcase/p/105/23.webp",
+          "w": 1066,
+          "h": 1600,
+          "thumb": "/showcase/p/105/23-t.webp",
+          "tw": 320,
+          "th": 480
+        },
+        {
+          "src": "/showcase/p/105/11.webp",
+          "w": 1066,
+          "h": 1600,
+          "thumb": "/showcase/p/105/11-t.webp",
+          "tw": 320,
+          "th": 480
+        },
+        {
+          "src": "/showcase/p/105/12.webp",
+          "w": 1066,
+          "h": 1600,
+          "thumb": "/showcase/p/105/12-t.webp",
+          "tw": 320,
+          "th": 480
+        },
+        {
+          "src": "/showcase/p/105/20.webp",
+          "w": 1066,
+          "h": 1600,
+          "thumb": "/showcase/p/105/20-t.webp",
+          "tw": 320,
+          "th": 480
+        },
+        {
+          "src": "/showcase/p/105/19.webp",
+          "w": 1600,
+          "h": 1066,
+          "thumb": "/showcase/p/105/19-t.webp",
+          "tw": 480,
+          "th": 320
+        },
+        {
+          "src": "/showcase/p/105/28.webp",
+          "w": 1600,
+          "h": 1066,
+          "thumb": "/showcase/p/105/28-t.webp",
+          "tw": 480,
+          "th": 320
+        },
+        {
+          "src": "/showcase/p/105/29.webp",
+          "w": 1600,
+          "h": 1066,
+          "thumb": "/showcase/p/105/29-t.webp",
+          "tw": 480,
+          "th": 320
+        }
+      ]
     }
   ],
   "images": {
