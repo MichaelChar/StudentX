@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import PropertyGallery from '@/components/showcase/PropertyGallery';
 import GlobeLoader from '@/components/showcase/GlobeLoader';
 import { ArrowLeft, ArrowRight, Mg2Mark } from '@/components/showcase/glyphs';
-import { MAP_PINS, PROPERTIES, getProperty, neighbours } from '@/lib/showcase/properties';
+import { MAPPED_PROPERTIES, MAP_PINS, PROPERTIES, getProperty, isOnMap, neighbours } from '@/lib/showcase/properties';
 import { showcasePageProps } from '@/lib/showcase';
 
 /*
@@ -48,17 +48,19 @@ export default async function PropertyPage({ params }) {
   const { prev, next } = neighbours(num);
 
   const specs = [
-    [t('property.specLocation'), t('property.location', { neighbourhood: p.neighbourhood })],
+    [t('property.specLocation'), t('property.location', { neighbourhood: p.neighbourhood, city: p.city })],
     [t('property.specSize'), t('property.size', { size: p.size })],
     [t('property.specFloor'), p.floor],
     [t('property.specLayout'), p.layout],
-    [t('property.specUniversity'), t('property.distance', { metres: p.auth })],
+    // The distance to Aristotle University means nothing outside Thessaloniki.
+    ...(p.auth != null ? [[t('property.specUniversity'), t('property.distance', { metres: p.auth })]] : []),
   ];
-  const pins = PROPERTIES.map((q) => ({ num: q.num, ...MAP_PINS[q.num] }));
+  const pins = MAPPED_PROPERTIES.map((q) => ({ num: q.num, ...MAP_PINS[q.num] }));
 
   return (
     <div className="pp" {...showcasePageProps(`property-${num}`)}>
-      <GlobeLoader pins={pins} university={t('map.university')} skipLabel={t('property.loaderSkip')} />
+      {/* The loader zooms into Thessaloniki, so an Athens property doesn't play it. */}
+      {isOnMap(p) && <GlobeLoader pins={pins} university={t('map.university')} skipLabel={t('property.loaderSkip')} />}
       <PropertyGallery num={num} photos={p.photos}>
         <div className="in pp-head">
           <div>

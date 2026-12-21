@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { IMAGES, MAP_PINS, PROPERTIES, getProperty, neighbours } from '@/lib/showcase/properties';
+import { IMAGES, MAP_PINS, PROPERTIES, getProperty, isOnMap, neighbours } from '@/lib/showcase/properties';
 import { SHOWCASE_PAGE_ATTR } from '@/lib/showcase';
 import messages from '@/messages/en.json';
 
@@ -33,10 +33,14 @@ describe('showcase properties', () => {
     expect([IMAGES.kitchenBefore.w, IMAGES.kitchenBefore.h]).toEqual([IMAGES.kitchenAfter.w, IMAGES.kitchenAfter.h]);
   });
 
-  it('gives every property a map pin and a story', () => {
+  it('gives every property a city and a story, and a map pin only in Thessaloniki', () => {
     for (const p of PROPERTIES) {
-      expect(MAP_PINS[p.num], `MAP_PINS has no ${p.num}`).toBeDefined();
+      expect(p.city, `no city for ${p.num}`).toBeTruthy();
       expect(messages.showcase.property.stories[p.num], `no story for ${p.num}`).toBeTruthy();
+      if (isOnMap(p)) expect(MAP_PINS[p.num], `MAP_PINS has no ${p.num}`).toBeDefined();
+      else expect(MAP_PINS[p.num], `${p.num} is in ${p.city} but has a pin`).toBeUndefined();
+      // The Aristotle University distance is a Thessaloniki fact.
+      if (!isOnMap(p)) expect(p.auth, `${p.num} has a university distance`).toBeNull();
     }
   });
 

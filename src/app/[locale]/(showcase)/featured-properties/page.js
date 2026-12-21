@@ -30,7 +30,7 @@ export default async function FeaturedProperties({ params }) {
                 property={p}
                 size={t('featured.size', { size: p.size })}
                 layout={t('featured.layout', { layout: p.layout })}
-                location={t('featured.location', { neighbourhood: p.neighbourhood })}
+                location={t('featured.location', { neighbourhood: p.neighbourhood, city: p.city })}
               />
             ))}
           </div>

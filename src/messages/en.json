@@ -2267,7 +2267,7 @@
       "title": "Featured properties",
       "size": "Size: {size} m²",
       "layout": "Layout: {layout}",
-      "location": "Location: {neighbourhood}, Thessaloniki"
+      "location": "Location: {neighbourhood}, {city}"
     },
     "property": {
       "stripLabel": "Property {num}",
@@ -2287,13 +2287,14 @@
       "specLayout": "Layout",
       "specUniversity": "To Aristotle University",
       "specVenture": "Venture",
-      "location": "{neighbourhood}, Thessaloniki",
+      "location": "{neighbourhood}, {city}",
       "size": "{size} m²",
       "distance": "{metres} m",
       "stories": {
         "101": "Our first (and my favourite) student accommodation. Overlooking a delightful town square, and close to the city centre with a sea view.",
         "102": "A complete and comprehensive renovation, in the neo brutalist style. Located in Thessaloniki's most student friendly neighbourhood, and enclosed within the city's ancient walls. Within 600m of 3 UNESCO-listed monuments, as well as the birthplace of modern Turkey's founder (Atatürk).",
-        "103": "Spacious yet compact, in one of Thessaloniki's most exclusive residential neighbourhoods. A true hidden gem!"
+        "103": "Spacious yet compact, in one of Thessaloniki's most exclusive residential neighbourhoods. A true hidden gem!",
+        "105": "105 embodies reconnection to nature, while keeping the MG² design philosophy of simplicity and elegance."
       },
       "loaderSkip": "Tap to skip"
     },

@@ -31,14 +31,25 @@ export function neighbours(num) {
   return { prev: PROPERTIES[(i + n - 1) % n].num, next: PROPERTIES[(i + 1) % n].num };
 }
 
-/** Neighbourhoods with a property, for the Map page's filter, in first-seen order. */
-export const NEIGHBOURHOODS = [...new Set(PROPERTIES.map((p) => p.neighbourhood))];
+/**
+ * The Map page and the globe loader draw central Thessaloniki only, so they
+ * take only its properties. Athens ones (105; 104 to follow) appear everywhere
+ * else (homepage and MG² strips, Featured properties, the property arrows) but
+ * have no pin (founder's call, 2026-12-21).
+ */
+export const MAP_CITY = 'Thessaloniki';
+export const isOnMap = (p) => p.city === MAP_CITY;
+export const MAPPED_PROPERTIES = PROPERTIES.filter(isOnMap);
+
+/** Neighbourhoods with a mapped property, for the Map page's filter, in first-seen order. */
+export const NEIGHBOURHOODS = [...new Set(MAPPED_PROPERTIES.map((p) => p.neighbourhood))];
 
 /*
   Pin positions on the Map page's schematic of central Thessaloniki (the demo's
   SVG, viewBox "8 40 184 150"). `labelEnd` puts the number to the left of the
-  pin where it would otherwise run into a neighbour. Add a row when a property
-  is added; the test fails for a shown property with no pin.
+  pin where it would otherwise run into a neighbour. Add a row when a
+  Thessaloniki property is added; the test fails for a mapped property with no
+  pin, and for a pin on a property outside Thessaloniki.
 */
 export const MAP_PINS = {
   101: { x: 93.5, y: 101.5, labelEnd: true },

@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PropertyMap from '@/components/showcase/PropertyMap';
-import { PROPERTIES } from '@/lib/showcase/properties';
+import { MAPPED_PROPERTIES as PROPERTIES } from '@/lib/showcase/properties';
 import { stripLabels } from '@/lib/showcase/copy';
 import { showcasePageProps } from '@/lib/showcase';
 
@@ -35,7 +35,7 @@ export default async function MapPage({ params }) {
       {
         size: t('featured.size', { size: p.size }),
         layout: t('featured.layout', { layout: p.layout }),
-        location: t('featured.location', { neighbourhood: p.neighbourhood }),
+        location: t('featured.location', { neighbourhood: p.neighbourhood, city: p.city }),
       },
     ]),
   );
