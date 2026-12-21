@@ -33,7 +33,7 @@ export function neighbours(num) {
 
 /**
  * The Map page and the globe loader draw central Thessaloniki only, so they
- * take only its properties. 104 and 105 are in Athens: they appear everywhere
+ * take only its properties. Athens ones (105; 104 to follow) appear everywhere
  * else (homepage and MG² strips, Featured properties, the property arrows) but
  * have no pin (founder's call, 2026-12-21).
  */
